@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Smart Study Planner</h1>
+        <div class="muted">Create study goals, set reminders, track progress & view timelines (saved locally)</div>
+      </div>
+      <div class="muted">LocalStorage • Works offline • Export / Import</div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <form id="taskForm" autocomplete="off">
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+            <strong>Add / Edit Task</strong>
+            <div class="muted" id="formMode">Mode: New</div>
+          </div>
+
+          <div class="row" style="flex-direction:column;margin-top:8px">
+            <label>Title</label>
+            <input id="title" type="text" placeholder="eg. Finish Math Assignment" required />
+          </div>
+
+          <div class="row">
+            <div style="flex:1">
+              <label>Subject</label>
+              <input id="subject" type="text" placeholder="eg. Calculus" />
+            </div>
+            <div style="width:140px">
+              <label>Priority</label>
+              <select id="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div style="flex:1">
+              <label>Due date</label>
+              <input id="due" type="date" />
+            </div>
+            <div style="width:120px">
+              <label>Duration (hrs)</label>
+              <input id="duration" type="number" min="0" step="0.5" value="2" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div style="flex:1">
+              <label>Reminder (minutes before due)</label>
+              <input id="reminder" type="number" min="0" placeholder="eg. 60" />
+            </div>
+            <div style="width:120px">
+              <label>Progress %</label>
+              <input id="progress" type="number" min="0" max="100" value="0" />
+            </div>
+          </div>
+
+          <div class="row">
+            <label>Notes (optional)</label>
+            <textarea id="notes" rows="3" placeholder="Tips, links, sub-tasks..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="saveBtn" class="sm" type="submit">Save Task</button>
+            <button id="clearBtn" type="button" class="sm">Clear</button>
+            <button id="exportBtn" type="button" class="sm">Export JSON</button>
+            <input id="importFile" type="file" accept="application/json" style="display:none" />
+            <button id="importBtn" type="button" class="sm">Import JSON</button>
+          </div>
+        </form>
+
+        <div class="tasks" id="tasksList" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="timeline-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Timeline (next 30 days)</strong>
+            <div class="muted">Today: <span id="todayLabel"></span></div>
+          </div>
+
+          <div class="timeline">
+            <div id="timelineGrid" class="timeline-grid"></div>
+            <div class="timeline-stage" id="timelineStage"></div>
+          </div>
+
+          <div class="controls-bottom">
+            <div class="muted">Filter:</div>
+            <select id="filterSubj"><option value="all">All subjects</option></select>
+            <select id="filterPriority"><option value="all">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+            <button id="applyFilter" class="sm">Apply</button>
+            <button id="resetFilter" class="sm">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="muted">Tip: grant Notification permission to receive reminders. Reminders only work while the page is open.</footer>
+  </div>
+
+  <script src="index.js"> 
+  </script>
+</body>
+</html>
